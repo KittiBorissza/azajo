@@ -115,7 +115,7 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){
 .lines li.waiting{opacity:0}
-.lines li.bloom{animation:rise .68s cubic-bezier(.2,.7,.25,1) backwards}
+.lines li.bloom{animation:rise .60s cubic-bezier(.2,.7,.25,1) backwards}
 .lines li.bloom::before{animation:openFlower .68s cubic-bezier(.2,.8,.25,1.2) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
@@ -202,7 +202,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
      if (rect.bottom > 0) {
        item.classList.add('bloom');
        const words = item.textContent.trim().split(/\s+/).length;
-       readyAt = performance.now() + Math.min(4800, 650 + 245 * words);
+       readyAt = performance.now() + Math.min(2450, 370 + 122 * words);
      }
      next++;
    }
