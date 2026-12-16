@@ -114,7 +114,10 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){
-.lines li.bloom::before{animation:openFlower .72s cubic-bezier(.2,.8,.25,1.25) var(--delay,0ms) backwards}
+.lines li.waiting{opacity:0}
+.lines li.bloom{animation:rise .52s cubic-bezier(.2,.7,.25,1) var(--delay,0ms) backwards}
+.lines li.bloom::before{animation:openFlower .68s cubic-bezier(.2,.8,.25,1.2) var(--delay,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
 }
 
@@ -138,6 +141,7 @@ h2{line-height:1.1}
 .offers h2.hand,.about h2.hand{font-size:clamp(43px,4.6vw,78px);transform:rotate(-2deg);width:fit-content}
 .pause .hand{color:var(--sun);margin:.42em 0;transform:rotate(-1.5deg)}
 @media(max-width:850px){.brand{font-size:25px}h1{font-size:clamp(34px,11vw,62px)}.offers h2.hand,.about h2.hand{font-size:clamp(36px,11.4vw,60px)}}
+@media print{.lines li{opacity:1!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -174,16 +178,43 @@ h2{line-height:1.1}
 <div class="links"><a href="mailto:gyorgyibader@gmail.com">gyorgyibader@gmail.com</a><a href="https://www.instagram.com/gyorgyi_b/">Instagram</a><a href="https://www.facebook.com/profile.php?id=1004113923">Facebook</a></div>
 <p>Az a jó, hogy van megoldás. <span class="hand">Szeretettel várlak, Báder Györgyi</span></p></footer>
 <script>
-if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
- const observer=new IntersectionObserver(entries=>{
-   let n=0;
-   for(const entry of entries) if(entry.isIntersecting){
-     entry.target.style.setProperty('--delay', n++*85+'ms');
-     entry.target.classList.add('bloom');
-     observer.unobserve(entry.target);
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+ const items = [...document.querySelectorAll('#gondolatok li')];
+ const columns = matchMedia('(min-width:851px)');
+ let next = 0, pending = false;
+ function reveal() {
+   pending = false;
+   const edge = innerHeight - Math.min(110, innerHeight * .13);
+   let count = 0;
+   while (next < items.length) {
+     const item = items[next];
+     const rect = item.getBoundingClientRect();
+     // Give the right column its own scroll point within the same row.
+     const offset = columns.matches && next % 2 ? Math.min(60, rect.height * .5) : 0;
+     if (rect.top + offset > edge) break;
+     item.classList.remove('waiting');
+     if (rect.bottom > 0) {
+       item.style.setProperty('--delay', Math.min(4, count++) * 85 + 'ms');
+       item.classList.add('bloom');
+     }
+     next++;
    }
- },{threshold:0.12});
- document.querySelectorAll('#gondolatok li').forEach(item=>observer.observe(item));
+   if (next === items.length) {
+     removeEventListener('scroll', schedule);
+     removeEventListener('resize', schedule);
+   }
+ }
+ function schedule() {
+   if (!pending) {
+     pending = true;
+     requestAnimationFrame(reveal);
+   }
+ }
+ addEventListener('scroll', schedule, {passive:true});
+ addEventListener('resize', schedule);
+ addEventListener('load', schedule, {once:true});
+ items.forEach(item => item.classList.add('waiting'));
+ reveal();
 }
 </script>
 </body>
