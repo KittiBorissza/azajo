@@ -15,11 +15,15 @@
 <link rel="apple-touch-icon" href="azajo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700&family=Oooh+Baby&display=swap" rel="stylesheet">
 <style>
+
+
+
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{margin:0;--lake:#173A75;--ink:#14264D;--sun:#F2A23A;--paper:#FFFDF4;--mist:#E6F7F5;--lagoon:#7FDCD3;background:var(--paper);color:var(--ink);font:400 18px/1.6 Manrope,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;--lake:#173A75;--ink:#14264D;--sun:#F2A23A;--paper:#FFFDF4;--mist:#E6F7F5;--lagoon:#7FDCD3;background:var(--paper);color:var(--ink);font:400 18px/1.6 Nunito,Arial,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
 p{max-width:68ch}
 :focus-visible{outline:3px solid #173A75;outline-offset:3px}
@@ -37,7 +41,7 @@ nav a:not(.btn){display:flex;align-items:center;min-height:44px;min-width:44px;p
 h1,h2{margin:.27em 0;font-weight:800;color:var(--lake)}
 h1{font-size:clamp(56px,6.4vw,104px);line-height:1;letter-spacing:-.03em}
 h2{font-size:clamp(40px,3.8vw,64px);line-height:1.05;letter-spacing:-.025em;margin-bottom:30px}
-i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.02em}
+i{font-family:'Oooh Baby',cursive;font-weight:400;letter-spacing:-.02em}
 .hero{background:var(--lagoon);position:relative;overflow:hidden;isolation:isolate;color:var(--ink)}
 .intro{position:relative;padding:96px 0 96px 6%;width:57%;z-index:1}
 .intro p{max-width:23em;margin:1.4em 0 .6em}
@@ -72,7 +76,7 @@ u{position:relative;text-decoration:none}u svg{position:absolute;width:100%;bott
 .lines i{color:var(--sun);font-size:1.19em;white-space:nowrap;line-height:1}
 .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .about{align-items:start}.about aside{padding-top:2em}
-.about blockquote{margin:2em 0 0;color:var(--lake);font:italic clamp(23px,2.1vw,38px)/1.28 Georgia,serif}
+.about blockquote{margin:2em 0 0;color:var(--lake);font:normal clamp(30px,2.55vw,44px)/1.28 'Oooh Baby',cursive}
 .about li{margin-bottom:14px}.about ul{padding-left:22px}
 .neked{background:var(--lagoon);padding:96px 8%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .neked p:first-child{margin-top:0}.neked summary{font-size:19px}
@@ -113,13 +117,34 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 .lines li.bloom::before{animation:openFlower .72s cubic-bezier(.2,.8,.25,1.25) var(--delay,0ms) backwards}
 @keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
 }
+
+u svg{bottom:-13%}i,.about blockquote{font:inherit;letter-spacing:inherit}
+.lines i{font:700 1em Nunito,sans-serif}
+.about blockquote{font-size:clamp(20px,1.65vw,31px);line-height:1.45}
+.hand{font:400 clamp(34px,3.2vw,56px)/1.18 'Oooh Baby',cursive;letter-spacing:0;display:block}
+.intro .hand{color:var(--lake);margin:.9em 0 .28em;transform:rotate(-2deg);width:fit-content}
+.intro .hand+p{margin-top:0}
+.about h2.hand{font-size:clamp(43px,4.4vw,82px);transform:rotate(-2deg);width:fit-content}
+footer .hand{color:var(--sun);margin-top:.45em}
+@media(max-width:850px){.intro .hand{font-size:clamp(26px,8.35vw,42px)}.about h2.hand{font-size:clamp(36px,10.6vw,58px)}}
+@media(max-width:360px){h1{font-size:11.2vw}h2,.neked h2{font-size:9vw}}
+
+h1,h2,.brand{font-family:Fraunces,serif;font-weight:700;letter-spacing:-.04em}
+h1{line-height:1.04}
+h2{line-height:1.1}
+.brand{font-size:30px}
+.lines li{font-weight:400;letter-spacing:0}
+.lines i{font:400 1.57em/1.1 'Oooh Baby',cursive;padding-right:.12em}
+.offers h2.hand,.about h2.hand{font-size:clamp(43px,4.6vw,78px);transform:rotate(-2deg);width:fit-content}
+.pause .hand{color:var(--sun);margin:.42em 0;transform:rotate(-1.5deg)}
+@media(max-width:850px){.brand{font-size:25px}h1{font-size:clamp(34px,11vw,62px)}.offers h2.hand,.about h2.hand{font-size:clamp(36px,11.4vw,60px)}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="#"><span><img src="azajo.png" alt=""></span>Az a jó</a><nav><a href="#rolam">Rólam</a><a href="#neked">Neked</a><a href="#seta">Szolgáltatások</a><a class="btn" href="#kapcsolat">Kapcsolat <b>→</b></a></nav></header>
 <main><section class="hero"><div class="intro"><div class="label">Báder Györgyi &nbsp; / &nbsp; Balatonfüred</div>
 <h1>Az a jó, hogy<br>mindig van<br><i><u>megoldás<svg viewBox="0 0 300 18"><path d="M3 15Q110 -4 296 7Q178 5 65 16" stroke="#F2A23A" stroke-width="6" fill="none"/></svg></u>.</i></h1>
-<p>Sétáljunk egyet Balatonfüreden! Meséld el, mi foglalkoztat, és együtt megnézzük, merre indulnál tovább.</p>
+<div class="hand">Sétáljunk egyet Balatonfüreden!</div><p>Meséld el, mi foglalkoztat, és együtt megnézzük, merre indulnál tovább.</p>
 <p class="note">Életvezetési coaching holisztikus szemlélettel.<br>Az első séta után te döntöd el, szeretnéd-e folytatni.</p>
 <div class="cta"><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot <b>→</b></a><a class="more" href="#seta">Szolgáltatások ↓</a></div></div>
 <svg class="art" role="img" aria-label="Báder Györgyi a Balaton partján" viewBox="0 0 540 485">
@@ -141,13 +166,13 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 <li><span><i>Az a jó,</i> hogy belső erőforrásaidat mozgósítani tudjuk a cél elérése érdekében.</span></li>
 <li><span><i>Az a jó,</i> hogy a megoldás benned van.</span></li>
 </ul></section>
-<section class="about" id="rolam"><aside><div class="photo"><img src="fured.jpg" alt="Györgyi a halász és a révész szobránál Balatonfüreden"></div><blockquote>„Saját boldogságunk, jobb jövőnk titka a kezünkben van. Ezt a lehetőséget nem szabad elhalasztani.” – Dalai Láma</blockquote></aside><div><div class="label">Rólam</div><h2>Szia, <i>Györgyi</i><br>vagyok.</h2><p>A vendéglátóipari főiskola után 35 évet dolgoztam a vendéglátás szinte minden területén. Voltam értékesítési vezető, szállodavezető, étteremvezető, koktélbárvezető, tréningeket tartottam. Magyarországon vállalkozóként, Ausztriában és Hollandiában alkalmazottként dolgoztam.</p><p>Mindig is szerettem figyelni az embereket. A magánéletemben is sokan fordultak hozzám, ha elakadtak valamiben, és szerettek volna valakivel együtt gondolkodni.</p><p>Talán ezért is lett a coaching rögtön szerelem, mert az embereknek abban tudok segíteni, hogy meghallják a saját lelkük szavát.</p><details><summary>Tanulok, gyakorlok</summary><ul><li>A keszthelyi vendéglátóipari szakközépiskola után 2000-ben a Budapesti Gazdasági Főiskola Kereskedelmi, Vendéglátóipari és Idegenforgalmi Karán vendéglátó menedzserként végeztem.</li><li>2000-ben dr. Domján Lászlónál tanultam agykontrollt, 2016-ban Domján Gábor vezetésével gyakoroltunk.</li><li>2007-ben Veszprémben, dr. Poór Ferencnél szereztem tréningvezetői szakképesítést (Personalvideo).</li><li>2013-ban Dömsödi András TM-tanártól kaptam beavatást a transzcendentális meditációba.</li><li>2017-ben végeztem el a coachképzést Budapesten. A Coach Akadémiát dr. Piczkó Katalin vezette.</li><li>160 óra pszichodrámán vettem részt dr. Zánkay Andrásnál és Lőrincz Évánál.</li><li>2021-ben Veszprémbe, Suri Irén pszichológushoz jártam önismereti körbe, a Coaching & Love Academyre pedig mindfulness coach továbbképzésre, dr. Gulácsi Bernadetthez.</li></ul></details><details><summary>Amiben hiszek</summary><p>Nincs két egyforma ember.<br>Nincs két egyforma ujjlenyomat.<br>Nincs két egyforma könnycsepp.<br>Mindannyian mások vagyunk, mégis egyek.</p><p>Szívügyem, hogy segítsek az embereknek boldog életet teremteni, belső harmóniát és békét elérni. Fontos számomra, hogy a hozzám forduló emberek jobban érezzék magukat az életükben.</p><p>Nyitottan, empátiával, ítélkezés nélkül figyelek rád.</p></details></div></section>
+<section class="about" id="rolam"><aside><div class="photo"><img src="fured.jpg" alt="Györgyi a halász és a révész szobránál Balatonfüreden"></div><blockquote>„Saját boldogságunk, jobb jövőnk titka a kezünkben van. Ezt a lehetőséget nem szabad elhalasztani.” – Dalai Láma</blockquote></aside><div><div class="label">Rólam</div><h2 class="hand">Szia, Györgyi vagyok.</h2><p>A vendéglátóipari főiskola után 35 évet dolgoztam a vendéglátás szinte minden területén. Voltam értékesítési vezető, szállodavezető, étteremvezető, koktélbárvezető, tréningeket tartottam. Magyarországon vállalkozóként, Ausztriában és Hollandiában alkalmazottként dolgoztam.</p><p>Mindig is szerettem figyelni az embereket. A magánéletemben is sokan fordultak hozzám, ha elakadtak valamiben, és szerettek volna valakivel együtt gondolkodni.</p><p>Talán ezért is lett a coaching rögtön szerelem, mert az embereknek abban tudok segíteni, hogy meghallják a saját lelkük szavát.</p><details><summary>Tanulok, gyakorlok</summary><ul><li>A keszthelyi vendéglátóipari szakközépiskola után 2000-ben a Budapesti Gazdasági Főiskola Kereskedelmi, Vendéglátóipari és Idegenforgalmi Karán vendéglátó menedzserként végeztem.</li><li>2000-ben dr. Domján Lászlónál tanultam agykontrollt, 2016-ban Domján Gábor vezetésével gyakoroltunk.</li><li>2007-ben Veszprémben, dr. Poór Ferencnél szereztem tréningvezetői szakképesítést (Personalvideo).</li><li>2013-ban Dömsödi András TM-tanártól kaptam beavatást a transzcendentális meditációba.</li><li>2017-ben végeztem el a coachképzést Budapesten. A Coach Akadémiát dr. Piczkó Katalin vezette.</li><li>160 óra pszichodrámán vettem részt dr. Zánkay Andrásnál és Lőrincz Évánál.</li><li>2021-ben Veszprémbe, Suri Irén pszichológushoz jártam önismereti körbe, a Coaching & Love Academyre pedig mindfulness coach továbbképzésre, dr. Gulácsi Bernadetthez.</li></ul></details><details><summary>Amiben hiszek</summary><p>Nincs két egyforma ember.<br>Nincs két egyforma ujjlenyomat.<br>Nincs két egyforma könnycsepp.<br>Mindannyian mások vagyunk, mégis egyek.</p><p>Szívügyem, hogy segítsek az embereknek boldog életet teremteni, belső harmóniát és békét elérni. Fontos számomra, hogy a hozzám forduló emberek jobban érezzék magukat az életükben.</p><p>Nyitottan, empátiával, ítélkezés nélkül figyelek rád.</p></details></div></section>
 <section class="neked" id="neked"><div><div class="label">Neked</div><h2>Néha olyan,<br><i>mintha zuhannál?</i></h2><p>Az a jó, hogy ilyenkor is kérhetsz segítséget.</p></div><div><p>Unod már az embereket? Talán egész nap másokra figyelsz. Mikor volt utoljára egy órád arra, hogy valaki csak rád figyeljen?</p><p>Nőnek lenni fantasztikus. Anyák, feleségek, szeretők, dolgozó nők vagyunk. Néha mégis nehéz ennyi szerepet összehangolni. És ha most egy kicsit félretennénk, hogy kinek mire van szüksége körülötted… Neked mi hiányzik a legjobban?</p><details><summary>Egy gondolat, amit magammal viszek</summary><p>„Azért fontos eltöprengeni a szenvedésen, mert van kiút belőle, létezik alternatív megoldás. Van lehetőség arra, hogy megszabaduljunk szenvedéseinktől.” – Dalai Láma</p></details></div></section>
-<section class="pause" id="aggodas" aria-labelledby="gondolat"><div><div class="label">Útravaló</div><h2 id="gondolat">Ha ilyen <i>egyszerű</i><br>lenne…</h2><p>Néha pontosan tudod, hogy felesleges aggódnod. Aztán este mégis ugyanazon jár az eszed.</p><p>Mi az, amire most van ráhatásod? Ha együtt sétálnánk, talán itt kezdenénk.</p><a href="#seta">A közös séta ↓</a></div><img src="aggodas.svg?v=2" width="1080" height="1350" loading="lazy" alt="Van problémád? Ha igen, tudsz tenni valamit ellene? Az igen és a nem válasz is ugyanoda vezet, mint ha nincs problémád. Akkor ne aggódj miatta!"></section>
-<section class="offers" id="seta"><div><div class="label">Szolgáltatások</div><h2>Miről <i>beszélgessünk?</i></h2><p>Lehet, hogy munkahelyet váltanál. Lehet, hogy annyi szerepben kell helytállnod, hogy közben alig jut időd magadra. Azzal kezdjük, ami most foglalkoztat.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot →</a></div><div><details open><summary>Hogyan indulunk el?</summary><p>Balatonfüreden találkozunk. Séta közben megismerkedünk, és együtt megnézzük, hol akadtál el. Kérdezek, figyelek, és hagyok időt arra is, hogy átgondold, mit szeretnél.</p></details><details><summary>Életvezetési coaching</summary><small>60 perc · 5 alkalmat javaslok</small><p>Körüljárjuk, hol tartasz most, és hová szeretnél eljutni. Megnézzük, milyen lehetőségeid vannak, és melyik az a lépés, amit szívesen meg is tennél. Az első alkalom után te döntöd el, szeretnéd-e folytatni.</p></details><details><summary>Mindfulness coaching</summary><small>75 perc · 5–8 alkalmat javaslok</small><p>Séta közben arra is figyelünk, mi zajlik benned éppen akkor, amikor mesélsz. Milyen gondolatok térnek vissza? Mit érzel, amikor kimondasz valamit?</p></details><details><summary>Női körök</summary><p>Ha érdekelnek a női körök, írj nekem, és elmesélem, hol tartok a programmal.</p></details></div></section></main>
+<section class="pause" id="aggodas" aria-labelledby="gondolat"><div><div class="label">Útravaló</div><h2 id="gondolat">Ha ilyen <i>egyszerű</i><br>lenne…</h2><p>Néha pontosan tudod, hogy felesleges aggódnod. Aztán este mégis ugyanazon jár az eszed.</p><p>Mi az, amire most van ráhatásod?</p><p class="hand">Ha együtt sétálnánk, talán itt kezdenénk.</p><a href="#seta">A közös séta ↓</a></div><img src="aggodas.svg?v=2" width="1080" height="1350" loading="lazy" alt="Van problémád? Ha igen, tudsz tenni valamit ellene? Az igen és a nem válasz is ugyanoda vezet, mint ha nincs problémád. Akkor ne aggódj miatta!"></section>
+<section class="offers" id="seta"><div><div class="label">Szolgáltatások</div><h2 class="hand">Miről beszélgessünk?</h2><p>Lehet, hogy munkahelyet váltanál. Lehet, hogy annyi szerepben kell helytállnod, hogy közben alig jut időd magadra. Azzal kezdjük, ami most foglalkoztat.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot →</a></div><div><details open><summary>Hogyan indulunk el?</summary><p>Balatonfüreden találkozunk. Séta közben megismerkedünk, és együtt megnézzük, hol akadtál el. Kérdezek, figyelek, és hagyok időt arra is, hogy átgondold, mit szeretnél.</p></details><details><summary>Életvezetési coaching</summary><small>60 perc · 5 alkalmat javaslok</small><p>Körüljárjuk, hol tartasz most, és hová szeretnél eljutni. Megnézzük, milyen lehetőségeid vannak, és melyik az a lépés, amit szívesen meg is tennél. Az első alkalom után te döntöd el, szeretnéd-e folytatni.</p></details><details><summary>Mindfulness coaching</summary><small>75 perc · 5–8 alkalmat javaslok</small><p>Séta közben arra is figyelünk, mi zajlik benned éppen akkor, amikor mesélsz. Milyen gondolatok térnek vissza? Mit érzel, amikor kimondasz valamit?</p></details><details><summary>Női körök</summary><p>Ha érdekelnek a női körök, írj nekem, és elmesélem, hol tartok a programmal.</p></details></div></section></main>
 <footer id="kapcsolat"><div class="label">Kapcsolat</div><h2>Az a jó, hogy <i>mersz keresni.</i></h2><p>„Szia Györgyi, sétálunk egyet?”<br>Ennyi is elég az első levélhez. Ha már tudod, írd meg azt is, mikor érnél rá.<br>Igyekszem egy napon belül válaszolni.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot →</a>
 <div class="links"><a href="mailto:gyorgyibader@gmail.com">gyorgyibader@gmail.com</a><a href="https://www.instagram.com/gyorgyi_b/">Instagram</a><a href="https://www.facebook.com/profile.php?id=1004113923">Facebook</a></div>
-<p>Az a jó, hogy van megoldás. Szeretettel várlak, Báder Györgyi</p></footer>
+<p>Az a jó, hogy van megoldás. <span class="hand">Szeretettel várlak, Báder Györgyi</span></p></footer>
 <script>
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
  const observer=new IntersectionObserver(entries=>{
