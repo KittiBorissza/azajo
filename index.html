@@ -64,15 +64,13 @@ u{position:relative;text-decoration:none}u svg{position:absolute;width:100%;bott
 .pause img{display:block;width:100%;max-width:510px;height:auto;margin:auto;transform:rotate(1.5deg);box-shadow:10px 10px #7FDCD3}
 .pause p{max-width:35ch}
 .pause a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--paper);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.lines{display:grid;grid-template-columns:1fr 2.8fr;gap:4%;padding:96px 8%;align-items:center;background:var(--lake);color:var(--paper)}
-.flowerpic{width:clamp(88px,11vw,160px);aspect-ratio:1;overflow:hidden;border-radius:50%;margin:auto;transform:rotate(-12deg)}.flowerpic img{width:475%;margin-left:-187.5%;display:block}
-.lines p{font-size:40px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:600;max-width:none}
-.lines i{color:var(--sun)}
-.slide{display:grid;align-items:end}.slide p{grid-area:1/1;visibility:hidden}.slide p.now{visibility:visible}
-.controls,.links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.controls{margin-top:20px}
-.controls button{font:24px Manrope,Arial,sans-serif;border:1px solid var(--sun);color:var(--sun);width:46px;height:46px;border-radius:50%;background:none;cursor:pointer;padding:0}
-.controls button:hover{background:var(--sun);color:var(--ink)}
-.count{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.lines{padding:clamp(36px,5vw,82px) 7%;background:var(--lake);color:var(--paper)}
+#gondolatok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;max-width:1280px;margin:auto;padding:0;list-style:none}
+.lines li{display:flex;align-items:flex-start;gap:clamp(14px,1.5vw,24px);padding:clamp(17px,1.6vw,26px) 0;font-size:clamp(19px,1.53vw,25px);line-height:1.42;letter-spacing:-.015em;font-weight:600;text-wrap:pretty}
+.lines li:nth-child(n+3){border-top:1px solid #fffdf433}
+.lines li::before{content:"";flex:none;width:1.75em;height:1.75em;border-radius:50%;background:url(azajo.png) center top/475% auto no-repeat}
+.lines i{color:var(--sun);font-size:1.19em;white-space:nowrap;line-height:1}
+.links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .about{align-items:start}.about aside{padding-top:2em}
 .about blockquote{margin:2em 0 0;color:var(--lake);font:italic clamp(23px,2.1vw,38px)/1.28 Georgia,serif}
 .about li{margin-bottom:14px}.about ul{padding-left:22px}
@@ -82,7 +80,7 @@ u{position:relative;text-decoration:none}u svg{position:absolute;width:100%;bott
 .offers small{font-size:16px;display:block;margin-bottom:16px;font-weight:700}
 footer .links{justify-content:center;margin:26px auto 0;gap:6px 18px}
 footer .links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:5px;font-size:17px}
-.lines [hidden]{display:none}
+
 @media(min-width:851px){.about aside{position:sticky;top:3em}}
 @media(max-width:850px){
 header{flex-wrap:wrap;gap:4px 12px;padding:14px 24px 8px}
@@ -100,15 +98,21 @@ h1{font-size:44px}h2{font-size:36px}
 summary{font-size:19px}
 .pause{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:56px 24px}
 .pause img{transform:none;box-shadow:6px 6px #7FDCD3}.pause p{max-width:none}
-.lines,.neked{display:block;padding:56px 24px}
-.flowerpic{margin:0 0 14px;width:62px}
-.lines p{font-size:26px}
+.neked{display:block;padding:56px 24px}
+.lines{padding:20px 6%}
+#gondolatok{grid-template-columns:1fr}
+.lines li{font-size:clamp(17px,3vw,20px);gap:12px;padding:15px 0}
+.lines li:nth-child(2){border-top:1px solid #fffdf433}
+
 .about aside{padding-top:0}.about blockquote{margin-top:32px}
 .neked h2{font-size:36px}
 footer{padding:56px 24px}footer .links a{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(prefers-reduced-motion:no-preference){.now{animation:appear .38s ease-out}@keyframes appear{from{opacity:0;transform:translateY(7px)}}}
+@media(prefers-reduced-motion:no-preference){
+.lines li.bloom::before{animation:openFlower .72s cubic-bezier(.2,.8,.25,1.25) var(--delay,0ms) backwards}
+@keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -127,7 +131,16 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 <g fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round"><path d="M190 99l-51 -31M210 78l-22 -49M231 68l4 -46"/><path d="M82 284q-45 -48 -59 -4t115 -7q98 -39 31 -48t-43 62"/></g>
 <g stroke="#1A9C92" stroke-width="5" fill="none" stroke-linecap="round"><path d="M370 427q35 -28 68 0t68 0t68 0M370 448q35 -28 68 0t68 0t68 0"/></g>
 </svg></section>
-<section class="lines" id="mondatok" aria-label="Nyolc gondolat"><div class="flowerpic"><img src="azajo.png" alt=""></div><div><div id="gondolatok"><p><i>Az a jó,</i> hogy mersz segítséget kérni.</p><p><i>Az a jó,</i> ha minél előbb jelentkezel.</p><p><i>Az a jó,</i> hogy az első alkalom kötelezettségektől mentes.</p><p><i>Az a jó,</i> hogy megismerkedünk és egymásra hangolódunk.</p><p><i>Az a jó,</i> hogy együtt rá tudunk nézni a jelenlegi helyzetre, elakadásra, akár a munkahelyeddel, akár a magánéleteddel kapcsolatban.</p><p><i>Az a jó,</i> hogy értő és érző figyelemmel tudlak kísérni.</p><p><i>Az a jó,</i> hogy belső erőforrásaidat mozgósítani tudjuk a cél elérése érdekében.</p><p><i>Az a jó,</i> hogy a megoldás benned van.</p></div><div class="controls" hidden><button aria-label="Előző gondolat">←</button><span class="count" aria-live="polite">01 / 08</span><button aria-label="Következő gondolat">→</button></div></div></section>
+<section class="lines" id="mondatok" aria-label="Nyolc gondolat"><ul role="list" id="gondolatok">
+<li><span><i>Az a jó,</i> hogy mersz segítséget kérni.</span></li>
+<li><span><i>Az a jó,</i> ha minél előbb jelentkezel.</span></li>
+<li><span><i>Az a jó,</i> hogy az első alkalom kötelezettségektől mentes.</span></li>
+<li><span><i>Az a jó,</i> hogy megismerkedünk és egymásra hangolódunk.</span></li>
+<li><span><i>Az a jó,</i> hogy együtt rá tudunk nézni a jelenlegi helyzetre, elakadásra, akár a munkahelyeddel, akár a magánéleteddel kapcsolatban.</span></li>
+<li><span><i>Az a jó,</i> hogy értő és érző figyelemmel tudlak kísérni.</span></li>
+<li><span><i>Az a jó,</i> hogy belső erőforrásaidat mozgósítani tudjuk a cél elérése érdekében.</span></li>
+<li><span><i>Az a jó,</i> hogy a megoldás benned van.</span></li>
+</ul></section>
 <section class="about" id="rolam"><aside><div class="photo"><img src="fured.jpg" alt="Györgyi a halász és a révész szobránál Balatonfüreden"></div><blockquote>„Saját boldogságunk, jobb jövőnk titka a kezünkben van. Ezt a lehetőséget nem szabad elhalasztani.” – Dalai Láma</blockquote></aside><div><div class="label">Rólam</div><h2>Szia, <i>Györgyi</i><br>vagyok.</h2><p>A vendéglátóipari főiskola után 35 évet dolgoztam a vendéglátás szinte minden területén. Voltam értékesítési vezető, szállodavezető, étteremvezető, koktélbárvezető, tréningeket tartottam. Voltam vállalkozó Magyarországon, alkalmazott Ausztriában, Hollandiában.</p><p>Hobbim mindig az emberek megfigyelése és az emberismeret volt. Erősen empatikus egyéniségem miatt a magánéletemben is sok ember fordult hozzám a problémák megoldása és a közös gondolkodás végett.</p><p>Talán ezért is lett a coaching rögtön szerelem, mert az embereknek abban tudok segíteni, hogy meghallják a saját lelkük szavát.</p><details><summary>Tanulok, gyakorlok</summary><ul><li>A keszthelyi vendéglátóipari szakközépiskola után 2000-ben a Budapesti Gazdasági Főiskola Kereskedelmi, Vendéglátóipari és Idegenforgalmi Karán vendéglátó menedzserként végeztem.</li><li>2000-ben dr. Domján Lászlónál tanultam agykontrollt, 2016-ban Domján Gábor vezetésével gyakoroltunk.</li><li>2007-ben Veszprémben, dr. Poór Ferencnél szereztem tréningvezetői szakképesítést (Personalvideo).</li><li>2013-ban Dömsödi András TM-tanártól kaptam beavatást a transzcendentális meditációba.</li><li>2017-ben végeztem el a coachképzést Budapesten. A Coach Akadémiát dr. Piczkó Katalin vezette.</li><li>160 óra pszichodrámán vettem részt dr. Zánkay Andrásnál és Lőrincz Évánál.</li><li>2021-ben Veszprémbe, Suri Irén pszichológushoz jártam önismereti körbe, a Coaching & Love Academyre pedig mindfulness coach továbbképzésre, dr. Gulácsi Bernadetthez.</li></ul></details><details><summary>Amiben hiszek</summary><p>Nincs két egyforma ember.<br>Nincs két egyforma ujjlenyomat.<br>Nincs két egyforma könnycsepp.<br>Mindannyian mások vagyunk, mégis egyek.</p><p>Szívügyem, hogy segítsek az embereknek boldog életet teremteni, belső harmóniát és békét elérni. Fontos számomra, hogy a hozzám forduló emberek jobban érezzék magukat az életükben.</p><p>Empatikus, nyitott személyiség vagyok, pozitívan gondolkodom, ítélkezésmentesen kapcsolódom klienseimhez.</p></details></div></section>
 <section class="neked" id="neked"><div><div class="label">Neked</div><h2>Néha olyan,<br><i>mintha zuhannál?</i></h2><p>Abban is van valami jó…</p></div><div><p>Unod már az embereket? Talán egész nap másokra figyelsz. Mikor volt utoljára egy órád arra, hogy valaki csak rád figyeljen?</p><p>Nőnek lenni fantasztikus megélés. Számtalan minőségben létezünk. Anyák, feleségek, szeretők, dolgozó nők vagyunk. A női szerepek összehangolásában a coaching eszköztára segítségünkre áll, a mindennapi életünkbe be tudjuk építeni.</p><details><summary>Egy gondolat, amit magammal viszek</summary><p>„Azért fontos eltöprengeni a szenvedésen, mert van kiút belőle, létezik alternatív megoldás. Van lehetőség arra, hogy megszabaduljunk szenvedéseinktől.” – Dalai Láma</p></details></div></section>
 <section class="pause" id="aggodas" aria-labelledby="gondolat"><div><div class="label">Útravaló</div><h2 id="gondolat">Ha ilyen <i>egyszerű</i><br>lenne…</h2><p>Néha pontosan tudod, hogy felesleges aggódnod. Aztán este mégis ugyanazon jár az eszed.</p><p>Mi az, amire most van ráhatásod? Ha együtt sétálnánk, talán itt kezdenénk.</p><a href="#seta">A közös séta ↓</a></div><img src="aggodas.svg?v=2" width="1080" height="1350" loading="lazy" alt="Van problémád? Ha igen, tudsz tenni valamit ellene? Az igen és a nem válasz is ugyanoda vezet, mint ha nincs problémád. Akkor ne aggódj miatta!"></section>
@@ -136,17 +149,17 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 <div class="links"><a href="mailto:gyorgyibader@gmail.com">gyorgyibader@gmail.com</a><a href="https://www.instagram.com/gyorgyi_b/">Instagram</a><a href="https://www.facebook.com/profile.php?id=1004113923">Facebook</a></div>
 <p>Az a jó, hogy van megoldás. Szeretettel várlak, Báder Györgyi</p></footer>
 <script>
-const box=document.querySelector('#gondolatok'), lines=[...box.children], controls=document.querySelector('.controls');
-let pos=0, startX;
-function show(n){
- pos=(n+lines.length)%lines.length;
- lines.forEach((el,i)=>el.classList.toggle('now',i===pos));
- controls.querySelector('.count').textContent='0'+(pos+1)+' / 08';
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+ const observer=new IntersectionObserver(entries=>{
+   let n=0;
+   for(const entry of entries) if(entry.isIntersecting){
+     entry.target.style.setProperty('--delay', n++*85+'ms');
+     entry.target.classList.add('bloom');
+     observer.unobserve(entry.target);
+   }
+ },{threshold:0.12});
+ document.querySelectorAll('#gondolatok li').forEach(item=>observer.observe(item));
 }
-box.classList.add('slide');controls.hidden=false;show(0);
-controls.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>show(pos+(i?1:-1)));
-box.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
-box.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(pos+(dx<0?1:-1))},{passive:true});
 </script>
 </body>
 </html>
