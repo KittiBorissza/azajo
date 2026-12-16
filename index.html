@@ -18,9 +18,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700&family=Oooh+Baby&display=swap" rel="stylesheet">
 <style>
 
-
-
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{margin:0;--lake:#173A75;--ink:#14264D;--sun:#F2A23A;--paper:#FFFDF4;--mist:#E6F7F5;--lagoon:#7FDCD3;background:var(--paper);color:var(--ink);font:400 18px/1.6 Nunito,Arial,sans-serif;overflow-x:hidden}
@@ -29,128 +26,150 @@ p{max-width:68ch}
 :focus-visible{outline:3px solid #173A75;outline-offset:3px}
 .lines :focus-visible,.pause :focus-visible,footer :focus-visible{outline-color:#F2A23A}
 header,nav,.brand,.btn{display:flex;align-items:center}
-header{justify-content:space-between;padding:20px 6%;color:var(--lake)}
+header{justify-content:space-between;padding:14px var(--gutter);color:var(--lake)}
 nav{gap:1.5vw;font-weight:700;font-size:16px;color:var(--ink)}
 nav a:not(.btn){display:flex;align-items:center;min-height:44px;min-width:44px;padding:0 12px}
-.brand{font-size:34px;letter-spacing:-2px;font-weight:800;gap:8px;min-height:46px;color:var(--lake)}
+.brand{font-size:30px;letter-spacing:-.04em;font-weight:700;gap:8px;min-height:46px;color:var(--lake)}
 .brand span{display:block;width:46px;height:46px;overflow:hidden;border-radius:100%}
 .brand img{width:220px;max-width:none;transform:translate(-87px,-2px)}
 .btn{display:inline-flex;gap:25px;border-radius:80px;padding:14px 25px;min-height:48px;color:var(--paper);background:var(--lake);font-weight:700;font-size:17px;line-height:1.6;transition:transform .2s}
-.btn:hover{transform:rotate(-2deg);text-decoration:none}.btn b{font-size:23px;line-height:1}
+.btn:hover{transform:translateY(-2px);text-decoration:none}.btn b{font-size:23px;line-height:1}
 .label{font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-h1,h2{margin:.27em 0;font-weight:800;color:var(--lake)}
-h1{font-size:clamp(56px,6.4vw,104px);line-height:1;letter-spacing:-.03em}
-h2{font-size:clamp(40px,3.8vw,64px);line-height:1.05;letter-spacing:-.025em;margin-bottom:30px}
-i{font-family:'Oooh Baby',cursive;font-weight:400;letter-spacing:-.02em}
+h1,h2{margin:.27em 0;font-weight:700;color:var(--lake)}
+h1{font-size:clamp(54px,6.2vw,98px);line-height:1.04;letter-spacing:-.04em}
+h2{font-size:clamp(40px,3.8vw,64px);line-height:1.1;letter-spacing:-.04em;margin-bottom:24px}
+i{font:inherit}
 .hero{background:var(--lagoon);position:relative;overflow:hidden;isolation:isolate;color:var(--ink)}
-.intro{position:relative;padding:96px 0 96px 6%;width:57%;z-index:1}
-.intro p{max-width:23em;margin:1.4em 0 .6em}
-.intro p.note{font-size:16px;color:var(--ink);margin:0 0 1.4em}
+.intro{position:relative;padding:clamp(52px,5vw,88px) 0 clamp(52px,5vw,88px) var(--gutter);width:55%;z-index:1}
+.intro p{max-width:25em;margin:1.4em 0 .6em}
+.intro p.note{font-size:16px;color:var(--ink);margin:0 0 1.4em;max-width:26em;text-wrap:pretty}
 .cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}
 .cta .more{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--lake)}
-.art{width:53%;position:absolute;bottom:0;right:-1%;z-index:0}
-.about,.offers{display:grid;grid-template-columns:45% 1fr;gap:9%;padding:96px 8%;align-items:center}
+.art{width:min(53%,860px);max-height:100%;position:absolute;bottom:0;right:max(-1%,calc(50% - 880px));z-index:0}
+.about,.offers{display:grid;grid-template-columns:45% 1fr;column-gap:9%;padding:var(--space) var(--gutter);align-items:center}
 .photo{transform:rotate(-4deg);position:relative;padding:12px;background:var(--paper);box-shadow:0 6px 20px #173A7533}
 .photo img{width:100%;display:block}
 .photo:before{content:'';position:absolute;top:-12px;left:35%;width:30%;height:34px;background:var(--sun);opacity:.9;transform:rotate(8deg)}
-.offers{background:var(--mist);align-items:start;gap:6%}
-summary{cursor:pointer;list-style:none;padding:20px 0;border-top:2px solid var(--lake);font-weight:700;color:var(--lake);font-size:22px;min-height:44px}
+.offers{background:var(--mist);align-items:start;column-gap:6%}
+summary{display:flex;align-items:baseline;justify-content:space-between;gap:14px;cursor:pointer;list-style:none;padding:18px 0;border-top:1px solid #173a7580;font-weight:700;color:var(--lake);font-size:clamp(19px,1.6vw,23px);min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';float:right}details[open] summary:after{content:'−'}
+summary::after{content:'+';flex:none;line-height:1.25;font-size:1.15em}details[open] summary:after{content:'−'}
 details p{margin:0 0 24px}
-footer{background:var(--lake);color:var(--paper);padding:96px 6%;text-align:center}
+footer{background:var(--lake);color:var(--paper);padding:var(--space) var(--gutter);text-align:center}
 footer h2{color:var(--paper)}footer h2 i{color:var(--sun)}
 footer .btn{background:var(--paper);color:var(--lake)}footer .btn:hover{background:var(--sun);color:var(--ink)}
-footer p{font-size:16px;margin-left:auto;margin-right:auto}
-u{position:relative;text-decoration:none}u svg{position:absolute;width:100%;bottom:-6%;left:0}
-.pause{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:96px 8%;background:var(--lake);color:var(--paper)}
+footer p{font-size:18px;margin-left:auto;margin-right:auto}
+u{position:relative;text-decoration:none}u svg{position:absolute;width:100%;bottom:-14%;left:0}
+.pause{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:7%;padding:var(--space) var(--gutter);background:var(--lake);color:var(--paper)}
 .pause h2{color:var(--paper)}.pause i{color:var(--sun)}.pause .label{color:var(--paper)}
 .pause img{display:block;width:100%;max-width:510px;height:auto;margin:auto;transform:rotate(1.5deg);box-shadow:10px 10px #7FDCD3}
 .pause p{max-width:35ch}
 .pause a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--paper);font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.lines{padding:clamp(36px,5vw,82px) 7%;background:var(--lake);color:var(--paper)}
-#gondolatok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;max-width:1280px;margin:auto;padding:0;list-style:none}
-.lines li{display:flex;align-items:flex-start;gap:clamp(14px,1.5vw,24px);padding:clamp(17px,1.6vw,26px) 0;font-size:clamp(19px,1.53vw,25px);line-height:1.42;letter-spacing:-.015em;font-weight:600;text-wrap:pretty}
+.lines{padding:clamp(26px,3vw,60px) var(--gutter);background:var(--lake);color:var(--paper)}
+#gondolatok{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;max-width:1420px;margin:auto;padding:0;list-style:none}
+.lines li{display:flex;align-items:flex-start;gap:clamp(14px,1.5vw,24px);padding:clamp(17px,1.6vw,26px) 0;font-size:clamp(18px,1.4vw,22px);line-height:1.5;text-wrap:pretty}
 .lines li:nth-child(n+3){border-top:1px solid #fffdf433}
 .lines li::before{content:"";flex:none;width:1.75em;height:1.75em;border-radius:50%;background:url(azajo.png) center top/475% auto no-repeat}
-.lines i{color:var(--sun);font-size:1.19em;white-space:nowrap;line-height:1}
+.lines i{color:var(--sun);font:400 1.48em/1.1 "Oooh Baby",cursive;padding-right:.12em;white-space:nowrap}
 .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.about{align-items:start}.about aside{padding-top:2em}
-.about blockquote{margin:2em 0 0;color:var(--lake);font:normal clamp(30px,2.55vw,44px)/1.28 'Oooh Baby',cursive}
+
+.about blockquote{margin:0;color:var(--lake);font:400 clamp(19px,1.55vw,25px)/1.48 Nunito,sans-serif}
 .about li{margin-bottom:14px}.about ul{padding-left:22px}
-.neked{background:var(--lagoon);padding:96px 8%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.neked{background:var(--lagoon);padding:var(--space) var(--gutter);display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .neked p:first-child{margin-top:0}.neked summary{font-size:19px}
-.offers .btn{margin:8px 0 24px}
-.offers small{font-size:16px;display:block;margin-bottom:16px;font-weight:700}
+.offers .btn{margin-top:12px}
+.offers small{font-size:16px;display:block;margin:4px 0 0;font-weight:400}
 footer .links{justify-content:center;margin:26px auto 0;gap:6px 18px}
 footer .links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:5px;font-size:17px}
 
-@media(min-width:851px){.about aside{position:sticky;top:3em}}
-@media(max-width:850px){
-header{flex-wrap:wrap;gap:4px 12px;padding:14px 24px 8px}
-.brand{font-size:27px}
-nav{display:contents}
-nav a:not(.btn){order:3;flex:1;justify-content:center;text-align:center;font-size:15px;white-space:nowrap;padding:0 6px}
-nav .btn{margin-left:auto;font-size:14px;gap:6px;padding:11px 15px;min-height:44px}
-nav:before{content:"";order:2;width:100%;border-top:1px solid #173A7533}
-h1{font-size:44px}h2{font-size:36px}
-.intro{padding:56px 24px;width:100%}
-.art{width:min(96%,540px);margin:0 0 0 auto;position:relative;display:block}
-.about,.offers{display:flex;flex-direction:column;align-items:stretch;padding:56px 24px;gap:30px}
-.photo{margin:0 5% 10px}
-.btn{font-size:16px}
-summary{font-size:19px}
-.pause{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:56px 24px}
-.pause img{transform:none;box-shadow:6px 6px #7FDCD3}.pause p{max-width:none}
-.neked{display:block;padding:56px 24px}
-.lines{padding:20px 6%}
-#gondolatok{grid-template-columns:1fr}
-.lines li{font-size:clamp(17px,3vw,20px);gap:12px;padding:15px 0}
-.lines li:nth-child(2){border-top:1px solid #fffdf433}
-
-.about aside{padding-top:0}.about blockquote{margin-top:32px}
-.neked h2{font-size:36px}
-footer{padding:56px 24px}footer .links a{font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(prefers-reduced-motion:no-preference){
-.lines li.waiting{opacity:0}
-.lines li.bloom{animation:rise .60s cubic-bezier(.2,.7,.25,1) backwards}
-.lines li.bloom::before{animation:openFlower .68s cubic-bezier(.2,.8,.25,1.2) backwards}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
-}
-
-u svg{bottom:-13%}i,.about blockquote{font:inherit;letter-spacing:inherit}
-.lines i{font:700 1em Nunito,sans-serif}
-.about blockquote{font-size:clamp(20px,1.65vw,31px);line-height:1.45}
-.hand{font:400 clamp(34px,3.2vw,56px)/1.18 'Oooh Baby',cursive;letter-spacing:0;display:block}
-.intro .hand{color:var(--lake);margin:.9em 0 .28em;transform:rotate(-2deg);width:fit-content}
+body{--gutter:max(7%,(100vw - 1420px)/2);--space:clamp(60px,6vw,104px)}
+h1,h2,.brand{font-family:Fraunces,serif}
+h2,p{text-wrap:pretty}
+.hand{font:400 clamp(30px,3.2vw,54px)/1.18 'Oooh Baby',cursive;letter-spacing:0;display:block;text-wrap:balance}
+.intro .hand{color:var(--lake);margin:.86em 0 .28em;transform:rotate(-2deg);width:fit-content}
 .intro .hand+p{margin-top:0}
-.about h2.hand{font-size:clamp(43px,4.4vw,82px);transform:rotate(-2deg);width:fit-content}
-footer .hand{color:var(--sun);margin-top:.45em}
-@media(max-width:850px){.intro .hand{font-size:clamp(26px,8.35vw,42px)}.about h2.hand{font-size:clamp(36px,10.6vw,58px)}}
-@media(max-width:360px){h1{font-size:11.2vw}h2,.neked h2{font-size:9vw}}
-
-h1,h2,.brand{font-family:Fraunces,serif;font-weight:700;letter-spacing:-.04em}
-h1{line-height:1.04}
-h2{line-height:1.1}
-.brand{font-size:30px}
-.lines li{font-weight:400;letter-spacing:0}
-.lines i{font:400 1.57em/1.1 'Oooh Baby',cursive;padding-right:.12em}
-.offers h2.hand,.about h2.hand{font-size:clamp(43px,4.6vw,78px);transform:rotate(-2deg);width:fit-content}
+.about h2.hand,.offers h2.hand{font-size:clamp(43px,4.4vw,72px);transform:rotate(-2deg);width:fit-content}
+.about,.pause,.offers{grid-template-rows:auto 1fr;align-items:start}
+.about{grid-template-areas:'photo greeting' 'quote bio'}
+.photo{grid-area:photo;margin:24px 3% 0}
+.greeting{grid-area:greeting}
+.bio{grid-area:bio}
+.bio>p:first-child{margin-top:0}
+.about blockquote{grid-area:quote;margin:42px 3% 0}
+cite{display:block;font:700 15px Nunito,sans-serif;margin-top:12px}
+.pause{grid-template-areas:'copy chart' 'next chart'}
+.pause>div{grid-area:copy}
+.pause img{grid-area:chart;max-width:440px}
+.pause a{grid-area:next;justify-self:start}
 .pause .hand{color:var(--sun);margin:.42em 0;transform:rotate(-1.5deg)}
-@media(max-width:850px){.brand{font-size:25px}h1{font-size:clamp(34px,11vw,62px)}.offers h2.hand,.about h2.hand{font-size:clamp(36px,11.4vw,60px)}}
-@media print{.lines li{opacity:1!important;animation:none!important}}
+.offers{grid-template-areas:'intro sessions' 'mail sessions'}
+.sessions{grid-area:sessions}
+.offers .btn{grid-area:mail;justify-self:start}
+footer .hand{color:var(--sun);margin-top:.45em}
+.signature{white-space:nowrap}
+footer .links a:first-child{flex-basis:100%;justify-content:center}
+footer .links{gap:0 24px;margin-top:14px}
+footer p:last-child{margin:32px auto 0}
+summary:hover{color:#125581}
+@media(min-width:851px) and (max-width:1180px){.intro{width:48%}.cta{gap:8px 18px}.cta .btn{padding-inline:18px;gap:12px}.cta .more{font-size:16px}}
+@media(min-width:851px){
+ .about{grid-template-columns:42% 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:'photo greeting' 'photo bio' 'quote bio'}
+ .about .photo{align-self:start}
+ .pause>div{padding-top:clamp(18px,4vw,70px)}
+}
+@media(max-width:850px){
+ body{--gutter:clamp(20px,6vw,48px);--space:48px;font-size:17px}
+ header{flex-wrap:wrap;gap:4px 8px;padding:8px var(--gutter) 0}
+ .brand{font-size:25px;gap:4px}
+ nav{display:contents}
+ nav a:not(.btn){order:3;flex:1 0 auto;justify-content:center;text-align:center;font-size:15px;white-space:nowrap;padding:0 3px}
+ nav .btn{margin-left:auto;font-size:14px;gap:6px;padding:9px 14px;min-height:44px}
+ nav:before{content:"";order:2;width:100%;border-top:1px solid #173A7533}
+ .btn{font-size:16px;padding:12px 21px}
+ .label{font-size:clamp(12px,3vw,14px);letter-spacing:1.25px}
+ h1{font-size:clamp(34px,11vw,62px)}
+ h2{font-size:clamp(30px,8.5vw,45px);margin-bottom:20px}
+ .intro{padding:30px var(--gutter) 0;width:100%}
+ .intro .hand{font-size:clamp(29px,8.35vw,42px);margin:.68em 0 .28em}
+ .intro p{max-width:34em;line-height:1.45}
+ .intro p.note{margin-bottom:16px}
+ .cta .more{display:none}
+ .art{width:min(96%,480px);margin:0 0 0 auto;position:relative;display:block}
+ .lines{padding-block:20px}
+ #gondolatok{grid-template-columns:1fr}
+ .lines li{font-size:clamp(17px,3vw,20px);gap:12px;padding:16px 0}
+ .lines li:nth-child(2){border-top:1px solid #fffdf433}
+ .about,.offers,.pause,.neked{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .about h2.hand,.offers h2.hand{font-size:clamp(32px,9.85vw,54px)}
+ .photo{margin:12px 5% 34px}
+ .about blockquote{margin:30px 0 0;padding-left:18px;border-left:3px solid var(--sun)}
+ summary,.neked summary{font-size:18px;line-height:1.35}
+ .neked>div:first-child p{margin-bottom:26px}
+ .pause img{transform:none;box-shadow:6px 6px var(--lagoon);margin:14px auto 20px;width:97%}
+ .pause a,.offers .btn{align-self:flex-start}
+ .pause .hand{font-size:32px}
+ .offers .btn{margin-top:22px}
+ .sessions{border-bottom:1px solid #173a7580}
+ footer .links a,footer p{font-size:18px}
+ footer .signature{display:block}
+ footer h2{text-wrap:balance}
+}
+@media(max-width:360px){.brand{font-size:21px}.brand span{transform:scale(.85)}nav .btn{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+ .lines .animate li:not(.bloom)::before{transform:scale(.72) rotate(-17deg)}
+ .lines li.bloom::before{animation:openFlower .72s cubic-bezier(.2,.8,.25,1.15) var(--delay,0ms) backwards}
+ @keyframes openFlower{0%{transform:scale(.72) rotate(-17deg)}75%{transform:scale(1.07) rotate(3deg)}100%{transform:scale(1)}}
+}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><span><img src="azajo.png" alt=""></span>Az a jó</a><nav><a href="#rolam">Rólam</a><a href="#neked">Neked</a><a href="#seta">Szolgáltatások</a><a class="btn" href="#kapcsolat">Kapcsolat <b>→</b></a></nav></header>
+<header><a class="brand" href="#"><span><img src="azajo.png" alt=""></span>Az a jó</a><nav aria-label="Főmenü"><a href="#rolam">Rólam</a><a href="#neked">Neked</a><a href="#seta">Szolgáltatások</a><a class="btn" href="#kapcsolat">Kapcsolat <b>→</b></a></nav></header>
 <main><section class="hero"><div class="intro"><div class="label">Báder Györgyi &nbsp; / &nbsp; Balatonfüred</div>
 <h1>Az a jó, hogy<br>mindig van<br><i><u>megoldás<svg viewBox="0 0 300 18"><path d="M3 15Q110 -4 296 7Q178 5 65 16" stroke="#F2A23A" stroke-width="6" fill="none"/></svg></u>.</i></h1>
 <div class="hand">Sétáljunk egyet Balatonfüreden!</div><p>Meséld el, mi foglalkoztat, és együtt megnézzük, merre indulnál tovább.</p>
-<p class="note">Életvezetési coaching holisztikus szemlélettel.<br>Az első séta után te döntöd el, szeretnéd-e folytatni.</p>
-<div class="cta"><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot <b>→</b></a><a class="more" href="#seta">Szolgáltatások ↓</a></div></div>
+<p class="note">Életvezetési coaching holisztikus szemlélettel. Az első séta után te döntöd el, szeretnéd‑e folytatni.</p>
+<div class="cta"><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Írok Györgyinek <b aria-hidden="true">→</b></a><a class="more" href="#seta">Szolgáltatások ↓</a></div></div>
 <svg class="art" role="img" aria-label="Báder Györgyi a Balaton partján" viewBox="0 0 540 485">
 <defs><clipPath id="cut"><path id="profile" transform="scale(.2818035 .2812121) translate(420 325)" d="M125 505L123 470 94 466 103 421 91 402 86 374Q65 380 57 355L56 341Q59 321 95 324L100 300 110 272 123 254 131 229 157 203 171 177 194 164Q193 153 176 148L170 131 165 119 157 110 165 91Q141 61 176 31Q206 -8 251 18Q287 46 275 89Q317 99 309 160Q331 175 342 289L366 416 346 428 350 505Z"/></clipPath>
 <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#1A9C92"/></pattern></defs>
@@ -170,58 +189,28 @@ h2{line-height:1.1}
 <li><span><i>Az a jó,</i> hogy belső erőforrásaidat mozgósítani tudjuk a cél elérése érdekében.</span></li>
 <li><span><i>Az a jó,</i> hogy a megoldás benned van.</span></li>
 </ul></section>
-<section class="about" id="rolam"><aside><div class="photo"><img src="fured.jpg" alt="Györgyi a halász és a révész szobránál Balatonfüreden"></div><blockquote>„Saját boldogságunk, jobb jövőnk titka a kezünkben van. Ezt a lehetőséget nem szabad elhalasztani.” – Dalai Láma</blockquote></aside><div><div class="label">Rólam</div><h2 class="hand">Szia, Györgyi vagyok.</h2><p>A vendéglátóipari főiskola után 35 évet dolgoztam a vendéglátás szinte minden területén. Voltam értékesítési vezető, szállodavezető, étteremvezető, koktélbárvezető, tréningeket tartottam. Magyarországon vállalkozóként, Ausztriában és Hollandiában alkalmazottként dolgoztam.</p><p>Mindig is szerettem figyelni az embereket. A magánéletemben is sokan fordultak hozzám, ha elakadtak valamiben, és szerettek volna valakivel együtt gondolkodni.</p><p>Talán ezért is lett a coaching rögtön szerelem, mert az embereknek abban tudok segíteni, hogy meghallják a saját lelkük szavát.</p><details><summary>Tanulok, gyakorlok</summary><ul><li>A keszthelyi vendéglátóipari szakközépiskola után 2000-ben a Budapesti Gazdasági Főiskola Kereskedelmi, Vendéglátóipari és Idegenforgalmi Karán vendéglátó menedzserként végeztem.</li><li>2000-ben dr. Domján Lászlónál tanultam agykontrollt, 2016-ban Domján Gábor vezetésével gyakoroltunk.</li><li>2007-ben Veszprémben, dr. Poór Ferencnél szereztem tréningvezetői szakképesítést (Personalvideo).</li><li>2013-ban Dömsödi András TM-tanártól kaptam beavatást a transzcendentális meditációba.</li><li>2017-ben végeztem el a coachképzést Budapesten. A Coach Akadémiát dr. Piczkó Katalin vezette.</li><li>160 óra pszichodrámán vettem részt dr. Zánkay Andrásnál és Lőrincz Évánál.</li><li>2021-ben Veszprémbe, Suri Irén pszichológushoz jártam önismereti körbe, a Coaching & Love Academyre pedig mindfulness coach továbbképzésre, dr. Gulácsi Bernadetthez.</li></ul></details><details><summary>Amiben hiszek</summary><p>Nincs két egyforma ember.<br>Nincs két egyforma ujjlenyomat.<br>Nincs két egyforma könnycsepp.<br>Mindannyian mások vagyunk, mégis egyek.</p><p>Szívügyem, hogy segítsek az embereknek boldog életet teremteni, belső harmóniát és békét elérni. Fontos számomra, hogy a hozzám forduló emberek jobban érezzék magukat az életükben.</p><p>Nyitottan, empátiával, ítélkezés nélkül figyelek rád.</p></details></div></section>
+<section class="about" id="rolam"><div class="greeting"><div class="label">Rólam</div><h2 class="hand">Szia, Györgyi vagyok.</h2></div><div class="photo"><img src="fured.jpg" alt="Györgyi a halász és a révész szobránál Balatonfüreden"></div><div class="bio"><p>A vendéglátóipari főiskola után 35 évet dolgoztam a vendéglátás szinte minden területén. Voltam értékesítési vezető, szállodavezető, étteremvezető, koktélbárvezető, tréningeket tartottam. Magyarországon vállalkozóként, Ausztriában és Hollandiában alkalmazottként dolgoztam.</p><p>Mindig is szerettem figyelni az embereket. A magánéletemben is sokan fordultak hozzám, ha elakadtak valamiben, és szerettek volna valakivel együtt gondolkodni.</p><p>Talán ezért is lett a coaching rögtön szerelem, mert az embereknek abban tudok segíteni, hogy meghallják a saját lelkük szavát.</p><details><summary>Tanulok, gyakorlok</summary><ul><li>A keszthelyi vendéglátóipari szakközépiskola után 2000-ben a Budapesti Gazdasági Főiskola Kereskedelmi, Vendéglátóipari és Idegenforgalmi Karán vendéglátó menedzserként végeztem.</li><li>2000-ben dr. Domján Lászlónál tanultam agykontrollt, 2016-ban Domján Gábor vezetésével gyakoroltunk.</li><li>2007-ben Veszprémben, dr. Poór Ferencnél szereztem tréningvezetői szakképesítést (Personalvideo).</li><li>2013-ban Dömsödi András TM-tanártól kaptam beavatást a transzcendentális meditációba.</li><li>2017-ben végeztem el a coachképzést Budapesten. A Coach Akadémiát dr. Piczkó Katalin vezette.</li><li>160 óra pszichodrámán vettem részt dr. Zánkay Andrásnál és Lőrincz Évánál.</li><li>2021-ben Veszprémbe, Suri Irén pszichológushoz jártam önismereti körbe, a Coaching & Love Academyre pedig mindfulness coach továbbképzésre, dr. Gulácsi Bernadetthez.</li></ul></details><details><summary>Amiben hiszek</summary><p>Nincs két egyforma ember.<br>Nincs két egyforma ujjlenyomat.<br>Nincs két egyforma könnycsepp.<br>Mindannyian mások vagyunk, mégis egyek.</p><p>Szívügyem, hogy segítsek az embereknek boldog életet teremteni, belső harmóniát és békét elérni. Fontos számomra, hogy a hozzám forduló emberek jobban érezzék magukat az életükben.</p><p>Nyitottan, empátiával, ítélkezés nélkül figyelek rád.</p></details></div><blockquote>„Saját boldogságunk, jobb jövőnk titka a kezünkben van. Ezt a lehetőséget nem szabad elhalasztani.” <cite>– Dalai Láma</cite></blockquote></section>
 <section class="neked" id="neked"><div><div class="label">Neked</div><h2>Néha olyan,<br><i>mintha zuhannál?</i></h2><p>Az a jó, hogy ilyenkor is kérhetsz segítséget.</p></div><div><p>Unod már az embereket? Talán egész nap másokra figyelsz. Mikor volt utoljára egy órád arra, hogy valaki csak rád figyeljen?</p><p>Nőnek lenni fantasztikus. Anyák, feleségek, szeretők, dolgozó nők vagyunk. Néha mégis nehéz ennyi szerepet összehangolni. És ha most egy kicsit félretennénk, hogy kinek mire van szüksége körülötted… Neked mi hiányzik a legjobban?</p><details><summary>Egy gondolat, amit magammal viszek</summary><p>„Azért fontos eltöprengeni a szenvedésen, mert van kiút belőle, létezik alternatív megoldás. Van lehetőség arra, hogy megszabaduljunk szenvedéseinktől.” – Dalai Láma</p></details></div></section>
-<section class="pause" id="aggodas" aria-labelledby="gondolat"><div><div class="label">Útravaló</div><h2 id="gondolat">Ha ilyen <i>egyszerű</i><br>lenne…</h2><p>Néha pontosan tudod, hogy felesleges aggódnod. Aztán este mégis ugyanazon jár az eszed.</p><p>Mi az, amire most van ráhatásod?</p><p class="hand">Ha együtt sétálnánk, talán itt kezdenénk.</p><a href="#seta">A közös séta ↓</a></div><img src="aggodas.svg?v=2" width="1080" height="1350" loading="lazy" alt="Van problémád? Ha igen, tudsz tenni valamit ellene? Az igen és a nem válasz is ugyanoda vezet, mint ha nincs problémád. Akkor ne aggódj miatta!"></section>
-<section class="offers" id="seta"><div><div class="label">Szolgáltatások</div><h2 class="hand">Miről beszélgessünk?</h2><p>Lehet, hogy munkahelyet váltanál. Lehet, hogy annyi szerepben kell helytállnod, hogy közben alig jut időd magadra. Azzal kezdjük, ami most foglalkoztat.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot →</a></div><div><details open><summary>Hogyan indulunk el?</summary><p>Balatonfüreden találkozunk. Séta közben megismerkedünk, és együtt megnézzük, hol akadtál el. Kérdezek, figyelek, és hagyok időt arra is, hogy átgondold, mit szeretnél.</p></details><details><summary>Életvezetési coaching</summary><small>60 perc · 5 alkalmat javaslok</small><p>Körüljárjuk, hol tartasz most, és hová szeretnél eljutni. Megnézzük, milyen lehetőségeid vannak, és melyik az a lépés, amit szívesen meg is tennél. Az első alkalom után te döntöd el, szeretnéd-e folytatni.</p></details><details><summary>Mindfulness coaching</summary><small>75 perc · 5–8 alkalmat javaslok</small><p>Séta közben arra is figyelünk, mi zajlik benned éppen akkor, amikor mesélsz. Milyen gondolatok térnek vissza? Mit érzel, amikor kimondasz valamit?</p></details><details><summary>Női körök</summary><p>Ha érdekelnek a női körök, írj nekem, és elmesélem, hol tartok a programmal.</p></details></div></section></main>
-<footer id="kapcsolat"><div class="label">Kapcsolat</div><h2>Az a jó, hogy <i>mersz keresni.</i></h2><p>„Szia Györgyi, sétálunk egyet?”<br>Ennyi is elég az első levélhez. Ha már tudod, írd meg azt is, mikor érnél rá.<br>Igyekszem egy napon belül válaszolni.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Kérj időpontot →</a>
+<section class="pause" id="aggodas" aria-labelledby="gondolat"><div><div class="label">Útravaló</div><h2 id="gondolat">Ha ilyen <i>egyszerű</i><br>lenne…</h2><p>Néha pontosan tudod, hogy felesleges aggódnod. Aztán este mégis ugyanazon jár az eszed.</p><p>Mi az, amire most van ráhatásod?</p><p class="hand">Ha együtt sétálnánk, talán itt kezdenénk.</p></div><img src="aggodas.svg?v=2" width="1080" height="1350" alt="Van problémád? Ha igen, tudsz tenni valamit ellene? Az igen és a nem válasz is ugyanoda vezet, mint ha nincs problémád. Akkor ne aggódj miatta!"><a href="#seta">A közös séta ↓</a></section>
+<section class="offers" id="seta"><div><div class="label">Szolgáltatások</div><h2 class="hand">Miről beszélgessünk?</h2><p>Lehet, hogy munkahelyet váltanál. Lehet, hogy annyi szerepben kell helytállnod, hogy közben alig jut időd magadra. Azzal kezdjük, ami most foglalkoztat.</p></div><div class="sessions"><details open><summary>Hogyan indulunk el?</summary><p>Balatonfüreden találkozunk. Séta közben megismerkedünk, és együtt megnézzük, hol akadtál el. Kérdezek, figyelek, és hagyok időt arra is, hogy átgondold, mit szeretnél.</p></details><details><summary><span>Életvezetési coaching<small>60 perc · 5 alkalmat javaslok</small></span></summary><p>Körüljárjuk, hol tartasz most, és hová szeretnél eljutni. Megnézzük, milyen lehetőségeid vannak, és melyik az a lépés, amit szívesen meg is tennél. Az első alkalom után te döntöd el, szeretnéd‑e folytatni.</p></details><details><summary><span>Mindfulness coaching<small>75 perc · 5–8 alkalmat javaslok</small></span></summary><p>Séta közben arra is figyelünk, mi zajlik benned éppen akkor, amikor mesélsz. Milyen gondolatok térnek vissza? Mit érzel, amikor kimondasz valamit?</p></details><details><summary>Női körök</summary><p>Ha érdekelnek a női körök, írj nekem, és elmesélem, hol tartok a programmal.</p></details></div><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Írok Györgyinek <b aria-hidden="true">→</b></a></section></main>
+<footer id="kapcsolat"><div class="label">Kapcsolat</div><h2>Az a jó, hogy <i>mersz keresni.</i></h2><p>„Szia Györgyi, sétálunk egyet?”<br>Ennyi is elég az első levélhez. Ha már tudod, írd meg azt is, mikor érnél rá.<br>Igyekszem egy napon belül válaszolni.</p><a class="btn" href="mailto:gyorgyibader@gmail.com?subject=Az%20a%20j%C3%B3%2C%20hogy%20id%C5%91pontot%20k%C3%A9rn%C3%A9k&amp;body=Szia%20Gy%C3%B6rgyi%2C%20s%C3%A9t%C3%A1lunk%20egyet%3F%0A%0ANekem%20ekkor%20lenne%20j%C3%B3%3A%20">Írok Györgyinek <b aria-hidden="true">→</b></a>
 <div class="links"><a href="mailto:gyorgyibader@gmail.com">gyorgyibader@gmail.com</a><a href="https://www.instagram.com/gyorgyi_b/">Instagram</a><a href="https://www.facebook.com/profile.php?id=1004113923">Facebook</a></div>
-<p>Az a jó, hogy van megoldás. <span class="hand">Szeretettel várlak, Báder Györgyi</span></p></footer>
+<p>Az a jó, hogy van megoldás. <span class="hand">Szeretettel várlak, <span class="signature">Báder Györgyi</span></span></p></footer>
 <script>
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
- const items = [...document.querySelectorAll('#gondolatok li')];
- const columns = matchMedia('(min-width:851px)');
- let next = 0, pending = false, timer = 0, readyAt = 0;
- function reveal() {
-   pending = false;
-   const edge = innerHeight - Math.min(110, innerHeight * .13);
-   clearTimeout(timer);
-   while (next < items.length) {
-     const item = items[next];
-     const rect = item.getBoundingClientRect();
-     // Give the right column its own scroll point within the same row.
-     const offset = columns.matches && next % 2 ? Math.min(60, rect.height * .5) : 0;
-     if (rect.top + offset > edge) break;
-     // Let readers scroll ahead without leaving empty rows near the top.
-     const delay = readyAt - performance.now();
-     if (delay > 0 && rect.top > innerHeight * .20) {
-       timer = setTimeout(schedule, delay);
-       break;
-     }
-     item.classList.remove('waiting');
-     if (rect.bottom > 0) {
-       item.classList.add('bloom');
-       const words = item.textContent.trim().split(/\s+/).length;
-       readyAt = performance.now() + Math.min(2450, 370 + 122 * words);
-     }
-     next++;
-   }
-   if (next === items.length) {
-     removeEventListener('scroll', schedule);
-     removeEventListener('resize', schedule);
-   }
- }
- function schedule() {
-   if (!pending) {
-     pending = true;
-     requestAnimationFrame(reveal);
-   }
- }
- addEventListener('scroll', schedule, {passive:true});
- addEventListener('resize', schedule);
- addEventListener('load', schedule, {once:true});
- items.forEach(item => item.classList.add('waiting'));
- reveal();
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const list = document.querySelectorAll('#gondolatok li');
+  document.getElementById('gondolatok').classList.add('animate');
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      observer.unobserve(item);
+      item.style.setProperty('--delay', (order++ * 130) + 'ms');
+      item.classList.add('bloom');
+    }
+  }, {threshold:0, rootMargin:'0px 0px -'+Math.round(innerHeight * .26)+'px 0px'});
+  list.forEach(item => observer.observe(item));
 }
 </script>
 </body>
