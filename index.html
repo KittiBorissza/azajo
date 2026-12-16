@@ -115,8 +115,8 @@ footer{padding:56px 24px}footer .links a{font-size:16px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){
 .lines li.waiting{opacity:0}
-.lines li.bloom{animation:rise .52s cubic-bezier(.2,.7,.25,1) var(--delay,0ms) backwards}
-.lines li.bloom::before{animation:openFlower .68s cubic-bezier(.2,.8,.25,1.2) var(--delay,0ms) backwards}
+.lines li.bloom{animation:rise .68s cubic-bezier(.2,.7,.25,1) backwards}
+.lines li.bloom::before{animation:openFlower .68s cubic-bezier(.2,.8,.25,1.2) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes openFlower{from{transform:scale(.48) rotate(-50deg);opacity:.45}to{transform:scale(1) rotate(0);opacity:1}}
 }
@@ -181,21 +181,28 @@ h2{line-height:1.1}
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
  const items = [...document.querySelectorAll('#gondolatok li')];
  const columns = matchMedia('(min-width:851px)');
- let next = 0, pending = false;
+ let next = 0, pending = false, timer = 0, readyAt = 0;
  function reveal() {
    pending = false;
    const edge = innerHeight - Math.min(110, innerHeight * .13);
-   let count = 0;
+   clearTimeout(timer);
    while (next < items.length) {
      const item = items[next];
      const rect = item.getBoundingClientRect();
      // Give the right column its own scroll point within the same row.
      const offset = columns.matches && next % 2 ? Math.min(60, rect.height * .5) : 0;
      if (rect.top + offset > edge) break;
+     // Let readers scroll ahead without leaving empty rows near the top.
+     const delay = readyAt - performance.now();
+     if (delay > 0 && rect.top > innerHeight * .20) {
+       timer = setTimeout(schedule, delay);
+       break;
+     }
      item.classList.remove('waiting');
      if (rect.bottom > 0) {
-       item.style.setProperty('--delay', Math.min(4, count++) * 85 + 'ms');
        item.classList.add('bloom');
+       const words = item.textContent.trim().split(/\s+/).length;
+       readyAt = performance.now() + Math.min(4800, 650 + 245 * words);
      }
      next++;
    }
